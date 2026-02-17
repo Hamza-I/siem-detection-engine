@@ -1,0 +1,52 @@
+title: "Suspicious Scheduled Task Creation"
+id: "pe-002"
+description: >
+  Detects the creation of a scheduled task (Event ID 4698) with command-line
+  patterns commonly associated with persistence mechanisms: tasks that invoke
+  PowerShell, cmd, wscript, mshta, or reference common attacker staging paths
+  such as AppData, Temp, or ProgramData. Scheduled tasks are a popular way
+  for attackers to maintain persistent code execution after reboot.
+author: "SIEM Detection Engine"
+status: stable
+date: "2024-01-01"
+
+tags:
+  - attack.persistence
+  - attack.execution
+  - attack.t1053.005
+
+mitre:
+  tactic: "Persistence"
+  technique: "Scheduled Task/Job: Scheduled Task"
+  technique_id: "T1053.005"
+  url: "https://attack.mitre.org/techniques/T1053/005/"
+
+severity: medium
+type: pattern
+
+detection:
+  event_id: 4698           # A scheduled task was created
+  patterns:
+    TaskContent:
+      - /powershell/i               # PowerShell execution
+      - /cmd\.exe/i                 # Command prompt
+      - /wscript\.exe/i             # Windows Script Host
+      - /mshta\.exe/i               # HTML Application host (often abused)
+      - /regsvr32/i                 # LOLBin - register/execute DLLs
+      - /certutil/i                 # LOLBin - often used to decode payloads
+      - /AppData\\Roaming/i         # Common attacker staging path
+      - /AppData\\Local\\Temp/i     # Temp directory execution
+      - /ProgramData/i              # Writable system-wide directory
+      - /\\Temp\\/i                 # Generic temp path
+      - /-enc /i                    # Base64 encoded PowerShell argument
+      - /frombase64/i               # Base64 decode in task payload
+
+false_positives:
+  - "Legitimate software installers that create scheduled maintenance tasks"
+  - "IT automation tools (SCCM, Ansible, PDQ Deploy) deploying tasks"
+  - "System management tasks using PowerShell for health checks"
+
+references:
+  - "https://attack.mitre.org/techniques/T1053/005/"
+  - "https://docs.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4698"
+  - "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/builtin/security/win_security_scheduled_task_creation.yml"

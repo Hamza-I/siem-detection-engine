@@ -1,0 +1,14 @@
+version: "3.8"
+
+services:
+  siem-engine:
+    build: .
+    image: siem-detection-engine:latest
+    # Run demo by default; override command to analyse custom logs
+    command: ["--demo", "--verbose"]
+
+    # Mount your own logs: place JSON files in ./custom_logs/
+    # and run: docker compose run siem-engine --logs /app/custom_logs --rules /app/rules
+    volumes:
+      - ./custom_logs:/app/custom_logs:ro   # optional: bring-your-own logs
+      - ./output:/app/output                # save JSON/CSV reports here

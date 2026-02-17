@@ -1,0 +1,461 @@
+[
+  {
+    "Event": {
+      "System": {
+        "Provider": {"Name": "Microsoft-Windows-Security-Auditing"},
+        "EventID": 4624,
+        "TimeCreated": {"SystemTime": "2024-01-15T09:00:12.123456Z"},
+        "Computer": "WIN-DC01.corp.local",
+        "Channel": "Security",
+        "Level": 0
+      },
+      "EventData": {
+        "SubjectUserSid": "S-1-5-18",
+        "SubjectUserName": "SYSTEM",
+        "SubjectDomainName": "NT AUTHORITY",
+        "TargetUserSid": "S-1-5-21-3623811015-3361044348-30300820-1013",
+        "TargetUserName": "jsmith",
+        "TargetDomainName": "CORP",
+        "LogonType": "3",
+        "LogonProcessName": "Kerberos",
+        "AuthenticationPackageName": "Kerberos",
+        "WorkstationName": "WIN-WS01",
+        "IpAddress": "10.0.0.5",
+        "IpPort": "49801"
+      }
+    }
+  },
+  {
+    "Event": {
+      "System": {
+        "Provider": {"Name": "Microsoft-Windows-Security-Auditing"},
+        "EventID": 4624,
+        "TimeCreated": {"SystemTime": "2024-01-15T09:14:55.654321Z"},
+        "Computer": "WIN-DC01.corp.local",
+        "Channel": "Security",
+        "Level": 0
+      },
+      "EventData": {
+        "SubjectUserSid": "S-1-5-18",
+        "SubjectUserName": "SYSTEM",
+        "SubjectDomainName": "NT AUTHORITY",
+        "TargetUserSid": "S-1-5-21-3623811015-3361044348-30300820-1014",
+        "TargetUserName": "mdavis",
+        "TargetDomainName": "CORP",
+        "LogonType": "3",
+        "LogonProcessName": "Kerberos",
+        "AuthenticationPackageName": "Kerberos",
+        "WorkstationName": "WIN-WS02",
+        "IpAddress": "10.0.0.12",
+        "IpPort": "49872"
+      }
+    }
+  },
+  {
+    "Event": {
+      "System": {
+        "Provider": {"Name": "Microsoft-Windows-Security-Auditing"},
+        "EventID": 4624,
+        "TimeCreated": {"SystemTime": "2024-01-15T09:30:00.000000Z"},
+        "Computer": "WIN-DC01.corp.local",
+        "Channel": "Security",
+        "Level": 0
+      },
+      "EventData": {
+        "SubjectUserSid": "S-1-5-18",
+        "SubjectUserName": "SYSTEM",
+        "SubjectDomainName": "NT AUTHORITY",
+        "TargetUserSid": "S-1-5-18",
+        "TargetUserName": "SYSTEM",
+        "TargetDomainName": "NT AUTHORITY",
+        "LogonType": "5",
+        "LogonProcessName": "Advapi",
+        "AuthenticationPackageName": "Negotiate",
+        "WorkstationName": "-",
+        "IpAddress": "-",
+        "IpPort": "-"
+      }
+    }
+  },
+  {
+    "Event": {
+      "System": {
+        "Provider": {"Name": "Microsoft-Windows-Security-Auditing"},
+        "EventID": 4625,
+        "TimeCreated": {"SystemTime": "2024-01-15T10:05:22.000000Z"},
+        "Computer": "WIN-DC01.corp.local",
+        "Channel": "Security",
+        "Level": 0
+      },
+      "EventData": {
+        "SubjectUserSid": "S-1-0-0",
+        "SubjectUserName": "-",
+        "SubjectDomainName": "-",
+        "TargetUserName": "jdoe",
+        "TargetDomainName": "CORP",
+        "Status": "0xc000006d",
+        "FailureReason": "%%2313",
+        "SubStatus": "0xc000006a",
+        "LogonType": "3",
+        "LogonProcessName": "NtLmSsp",
+        "AuthenticationPackageName": "NTLM",
+        "WorkstationName": "WIN-WS04",
+        "IpAddress": "10.0.0.99",
+        "IpPort": "51023"
+      }
+    }
+  },
+  {
+    "Event": {
+      "System": {
+        "Provider": {"Name": "Microsoft-Windows-Security-Auditing"},
+        "EventID": 4625,
+        "TimeCreated": {"SystemTime": "2024-01-15T10:10:45.000000Z"},
+        "Computer": "WIN-DC01.corp.local",
+        "Channel": "Security",
+        "Level": 0
+      },
+      "EventData": {
+        "SubjectUserSid": "S-1-0-0",
+        "SubjectUserName": "-",
+        "SubjectDomainName": "-",
+        "TargetUserName": "reception",
+        "TargetDomainName": "CORP",
+        "Status": "0xc000006d",
+        "FailureReason": "%%2313",
+        "SubStatus": "0xc000006a",
+        "LogonType": "3",
+        "LogonProcessName": "NtLmSsp",
+        "AuthenticationPackageName": "NTLM",
+        "WorkstationName": "WIN-WS07",
+        "IpAddress": "10.0.0.55",
+        "IpPort": "51199"
+      }
+    }
+  },
+  {
+    "Event": {
+      "System": {
+        "Provider": {"Name": "Microsoft-Windows-Security-Auditing"},
+        "EventID": 4624,
+        "TimeCreated": {"SystemTime": "2024-01-15T10:15:30.000000Z"},
+        "Computer": "WIN-DC01.corp.local",
+        "Channel": "Security",
+        "Level": 0
+      },
+      "EventData": {
+        "SubjectUserSid": "S-1-5-18",
+        "SubjectUserName": "SYSTEM",
+        "SubjectDomainName": "NT AUTHORITY",
+        "TargetUserSid": "S-1-5-21-3623811015-3361044348-30300820-1013",
+        "TargetUserName": "jsmith",
+        "TargetDomainName": "CORP",
+        "LogonType": "3",
+        "LogonProcessName": "Kerberos",
+        "AuthenticationPackageName": "Kerberos",
+        "WorkstationName": "WIN-WS01",
+        "IpAddress": "10.0.0.5",
+        "IpPort": "50012"
+      }
+    }
+  },
+  {
+    "Event": {
+      "System": {
+        "Provider": {"Name": "Microsoft-Windows-Security-Auditing"},
+        "EventID": 4625,
+        "TimeCreated": {"SystemTime": "2024-01-15T10:23:45.000000Z"},
+        "Computer": "WIN-DC01.corp.local",
+        "Channel": "Security",
+        "Level": 0
+      },
+      "EventData": {
+        "SubjectUserSid": "S-1-0-0",
+        "SubjectUserName": "-",
+        "SubjectDomainName": "-",
+        "TargetUserName": "administrator",
+        "TargetDomainName": "CORP",
+        "Status": "0xc000006d",
+        "FailureReason": "%%2313",
+        "SubStatus": "0xc000006a",
+        "LogonType": "3",
+        "LogonProcessName": "NtLmSsp",
+        "AuthenticationPackageName": "NTLM",
+        "WorkstationName": "ATTACKER-PC",
+        "IpAddress": "192.168.1.50",
+        "IpPort": "54301"
+      }
+    }
+  },
+  {
+    "Event": {
+      "System": {
+        "Provider": {"Name": "Microsoft-Windows-Security-Auditing"},
+        "EventID": 4625,
+        "TimeCreated": {"SystemTime": "2024-01-15T10:23:58.000000Z"},
+        "Computer": "WIN-DC01.corp.local",
+        "Channel": "Security",
+        "Level": 0
+      },
+      "EventData": {
+        "SubjectUserSid": "S-1-0-0",
+        "SubjectUserName": "-",
+        "SubjectDomainName": "-",
+        "TargetUserName": "administrator",
+        "TargetDomainName": "CORP",
+        "Status": "0xc000006d",
+        "FailureReason": "%%2313",
+        "SubStatus": "0xc000006a",
+        "LogonType": "3",
+        "LogonProcessName": "NtLmSsp",
+        "AuthenticationPackageName": "NTLM",
+        "WorkstationName": "ATTACKER-PC",
+        "IpAddress": "192.168.1.50",
+        "IpPort": "54302"
+      }
+    }
+  },
+  {
+    "Event": {
+      "System": {
+        "Provider": {"Name": "Microsoft-Windows-Security-Auditing"},
+        "EventID": 4625,
+        "TimeCreated": {"SystemTime": "2024-01-15T10:24:12.000000Z"},
+        "Computer": "WIN-DC01.corp.local",
+        "Channel": "Security",
+        "Level": 0
+      },
+      "EventData": {
+        "SubjectUserSid": "S-1-0-0",
+        "SubjectUserName": "-",
+        "SubjectDomainName": "-",
+        "TargetUserName": "administrator",
+        "TargetDomainName": "CORP",
+        "Status": "0xc000006d",
+        "FailureReason": "%%2313",
+        "SubStatus": "0xc000006a",
+        "LogonType": "3",
+        "LogonProcessName": "NtLmSsp",
+        "AuthenticationPackageName": "NTLM",
+        "WorkstationName": "ATTACKER-PC",
+        "IpAddress": "192.168.1.50",
+        "IpPort": "54303"
+      }
+    }
+  },
+  {
+    "Event": {
+      "System": {
+        "Provider": {"Name": "Microsoft-Windows-Security-Auditing"},
+        "EventID": 4625,
+        "TimeCreated": {"SystemTime": "2024-01-15T10:24:27.000000Z"},
+        "Computer": "WIN-DC01.corp.local",
+        "Channel": "Security",
+        "Level": 0
+      },
+      "EventData": {
+        "SubjectUserSid": "S-1-0-0",
+        "SubjectUserName": "-",
+        "SubjectDomainName": "-",
+        "TargetUserName": "administrator",
+        "TargetDomainName": "CORP",
+        "Status": "0xc000006d",
+        "FailureReason": "%%2313",
+        "SubStatus": "0xc000006a",
+        "LogonType": "3",
+        "LogonProcessName": "NtLmSsp",
+        "AuthenticationPackageName": "NTLM",
+        "WorkstationName": "ATTACKER-PC",
+        "IpAddress": "192.168.1.50",
+        "IpPort": "54304"
+      }
+    }
+  },
+  {
+    "Event": {
+      "System": {
+        "Provider": {"Name": "Microsoft-Windows-Security-Auditing"},
+        "EventID": 4625,
+        "TimeCreated": {"SystemTime": "2024-01-15T10:24:41.000000Z"},
+        "Computer": "WIN-DC01.corp.local",
+        "Channel": "Security",
+        "Level": 0
+      },
+      "EventData": {
+        "SubjectUserSid": "S-1-0-0",
+        "SubjectUserName": "-",
+        "SubjectDomainName": "-",
+        "TargetUserName": "administrator",
+        "TargetDomainName": "CORP",
+        "Status": "0xc000006d",
+        "FailureReason": "%%2313",
+        "SubStatus": "0xc000006a",
+        "LogonType": "3",
+        "LogonProcessName": "NtLmSsp",
+        "AuthenticationPackageName": "NTLM",
+        "WorkstationName": "ATTACKER-PC",
+        "IpAddress": "192.168.1.50",
+        "IpPort": "54305"
+      }
+    }
+  },
+  {
+    "Event": {
+      "System": {
+        "Provider": {"Name": "Microsoft-Windows-Security-Auditing"},
+        "EventID": 4625,
+        "TimeCreated": {"SystemTime": "2024-01-15T10:24:56.000000Z"},
+        "Computer": "WIN-DC01.corp.local",
+        "Channel": "Security",
+        "Level": 0
+      },
+      "EventData": {
+        "SubjectUserSid": "S-1-0-0",
+        "SubjectUserName": "-",
+        "SubjectDomainName": "-",
+        "TargetUserName": "administrator",
+        "TargetDomainName": "CORP",
+        "Status": "0xc000006d",
+        "FailureReason": "%%2313",
+        "SubStatus": "0xc000006a",
+        "LogonType": "3",
+        "LogonProcessName": "NtLmSsp",
+        "AuthenticationPackageName": "NTLM",
+        "WorkstationName": "ATTACKER-PC",
+        "IpAddress": "192.168.1.50",
+        "IpPort": "54306"
+      }
+    }
+  },
+  {
+    "Event": {
+      "System": {
+        "Provider": {"Name": "Microsoft-Windows-Security-Auditing"},
+        "EventID": 4625,
+        "TimeCreated": {"SystemTime": "2024-01-15T10:25:11.000000Z"},
+        "Computer": "WIN-DC01.corp.local",
+        "Channel": "Security",
+        "Level": 0
+      },
+      "EventData": {
+        "SubjectUserSid": "S-1-0-0",
+        "SubjectUserName": "-",
+        "SubjectDomainName": "-",
+        "TargetUserName": "administrator",
+        "TargetDomainName": "CORP",
+        "Status": "0xc000006d",
+        "FailureReason": "%%2313",
+        "SubStatus": "0xc000006a",
+        "LogonType": "3",
+        "LogonProcessName": "NtLmSsp",
+        "AuthenticationPackageName": "NTLM",
+        "WorkstationName": "ATTACKER-PC",
+        "IpAddress": "192.168.1.50",
+        "IpPort": "54307"
+      }
+    }
+  },
+  {
+    "Event": {
+      "System": {
+        "Provider": {"Name": "Microsoft-Windows-Security-Auditing"},
+        "EventID": 4625,
+        "TimeCreated": {"SystemTime": "2024-01-15T10:25:26.000000Z"},
+        "Computer": "WIN-DC01.corp.local",
+        "Channel": "Security",
+        "Level": 0
+      },
+      "EventData": {
+        "SubjectUserSid": "S-1-0-0",
+        "SubjectUserName": "-",
+        "SubjectDomainName": "-",
+        "TargetUserName": "administrator",
+        "TargetDomainName": "CORP",
+        "Status": "0xc000006d",
+        "FailureReason": "%%2313",
+        "SubStatus": "0xc000006a",
+        "LogonType": "3",
+        "LogonProcessName": "NtLmSsp",
+        "AuthenticationPackageName": "NTLM",
+        "WorkstationName": "ATTACKER-PC",
+        "IpAddress": "192.168.1.50",
+        "IpPort": "54308"
+      }
+    }
+  },
+  {
+    "Event": {
+      "System": {
+        "Provider": {"Name": "Microsoft-Windows-Security-Auditing"},
+        "EventID": 4740,
+        "TimeCreated": {"SystemTime": "2024-01-15T10:26:00.000000Z"},
+        "Computer": "WIN-DC01.corp.local",
+        "Channel": "Security",
+        "Level": 0
+      },
+      "EventData": {
+        "TargetUserName": "administrator",
+        "TargetDomainName": "CORP",
+        "SubjectUserSid": "S-1-5-18",
+        "SubjectUserName": "WIN-DC01$",
+        "SubjectDomainName": "CORP",
+        "SubjectLogonId": "0x3e7",
+        "CallerComputerName": "ATTACKER-PC"
+      }
+    }
+  },
+  {
+    "Event": {
+      "System": {
+        "Provider": {"Name": "Microsoft-Windows-Security-Auditing"},
+        "EventID": 4648,
+        "TimeCreated": {"SystemTime": "2024-01-15T10:26:15.000000Z"},
+        "Computer": "WIN-WS01.corp.local",
+        "Channel": "Security",
+        "Level": 0
+      },
+      "EventData": {
+        "SubjectUserSid": "S-1-5-21-3623811015-3361044348-30300820-1013",
+        "SubjectUserName": "jsmith",
+        "SubjectDomainName": "CORP",
+        "SubjectLogonId": "0x7a3f",
+        "LogonGuid": "{00000000-0000-0000-0000-000000000000}",
+        "TargetUserName": "administrator",
+        "TargetDomainName": "CORP",
+        "TargetLogonGuid": "{a1b2c3d4-e5f6-7890-abcd-ef1234567890}",
+        "TargetServerName": "WIN-DC01",
+        "TargetInfo": "WIN-DC01",
+        "ProcessId": "0x13d4",
+        "ProcessName": "C:\\Windows\\System32\\mmc.exe",
+        "IpAddress": "192.168.1.50",
+        "IpPort": "54789"
+      }
+    }
+  },
+  {
+    "Event": {
+      "System": {
+        "Provider": {"Name": "Microsoft-Windows-Security-Auditing"},
+        "EventID": 4624,
+        "TimeCreated": {"SystemTime": "2024-01-15T10:27:02.000000Z"},
+        "Computer": "WIN-DC01.corp.local",
+        "Channel": "Security",
+        "Level": 0
+      },
+      "EventData": {
+        "SubjectUserSid": "S-1-0-0",
+        "SubjectUserName": "-",
+        "SubjectDomainName": "-",
+        "TargetUserSid": "S-1-5-21-3623811015-3361044348-30300820-500",
+        "TargetUserName": "administrator",
+        "TargetDomainName": "CORP",
+        "LogonType": "3",
+        "LogonProcessName": "NtLmSsp",
+        "AuthenticationPackageName": "NTLM",
+        "WorkstationName": "ATTACKER-PC",
+        "IpAddress": "192.168.1.50",
+        "IpPort": "54901"
+      }
+    }
+  }
+]

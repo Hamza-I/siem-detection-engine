@@ -1,0 +1,44 @@
+title: "User Added to Privileged Group"
+id: "pe-001"
+description: >
+  Detects when a user account is added to a security-enabled local group
+  (Event ID 4732), especially high-value groups such as Administrators,
+  Remote Desktop Users, or Domain Admins. Attackers frequently add accounts
+  to privileged groups to maintain persistence or escalate privileges.
+author: "SIEM Detection Engine"
+status: stable
+date: "2024-01-01"
+
+tags:
+  - attack.privilege_escalation
+  - attack.persistence
+  - attack.t1098
+
+mitre:
+  tactic: "Privilege Escalation"
+  technique: "Account Manipulation"
+  technique_id: "T1098"
+  url: "https://attack.mitre.org/techniques/T1098/"
+
+severity: high
+type: pattern
+
+detection:
+  event_id: 4732           # A member was added to a security-enabled local group
+  patterns:
+    TargetUserName:
+      - /Administrators/i
+      - /Remote Desktop Users/i
+      - /Domain Admins/i
+      - /Schema Admins/i
+      - /Enterprise Admins/i
+      - /Backup Operators/i
+
+false_positives:
+  - "Planned IT provisioning of new administrator accounts"
+  - "Scheduled group policy changes by domain admins"
+  - "Automated user lifecycle management scripts"
+
+references:
+  - "https://attack.mitre.org/techniques/T1098/"
+  - "https://docs.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4732"

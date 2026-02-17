@@ -1,0 +1,46 @@
+title: "Suspicious PowerShell Process Arguments"
+id: "ps-002"
+description: >
+  Detects process creation events (Event ID 4688) where PowerShell is
+  launched with flags commonly associated with evasion or malicious
+  execution: hidden windows, no-profile, execution policy bypass,
+  or encoded commands. These flags are frequently used by malware
+  droppers, post-exploitation frameworks, and fileless attack chains.
+author: "SIEM Detection Engine"
+status: stable
+date: "2024-01-01"
+
+tags:
+  - attack.execution
+  - attack.defense_evasion
+  - attack.t1059.001
+  - attack.t1564.003
+
+mitre:
+  tactic: "Defense Evasion"
+  technique: "Command and Scripting Interpreter: PowerShell"
+  technique_id: "T1059.001"
+  url: "https://attack.mitre.org/techniques/T1059/001/"
+
+severity: high
+type: pattern
+
+detection:
+  event_id: 4688           # A new process has been created
+  patterns:
+    NewProcessName:
+      - /powershell\.exe$/   # Match PowerShell binary (any path)
+    CommandLine:
+      - /-enc/               # -EncodedCommand  (encoded payload)
+      - /-nop/               # -NoProfile       (evasion indicator)
+      - /-w\s+hid/           # -WindowStyle Hidden
+      - /bypass/             # -ExecutionPolicy Bypass
+      - /-noni/              # -NonInteractive
+
+false_positives:
+  - "Legitimate automation scripts using -NoProfile for performance"
+  - "Software deployment tools launching PowerShell silently"
+
+references:
+  - "https://attack.mitre.org/techniques/T1059/001/"
+  - "https://lolbas-project.github.io/lolbas/Binaries/Powershell/"

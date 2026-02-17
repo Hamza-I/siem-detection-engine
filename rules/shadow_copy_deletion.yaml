@@ -1,0 +1,47 @@
+title: "Shadow Copy Deletion via LOLBins"
+id: "de-001"
+description: >
+  Detects process creation events (Event ID 4688) where vssadmin, wmic, or
+  PowerShell are used to delete Volume Shadow Copies. This is a hallmark
+  pre-ransomware activity: attackers delete backups immediately before
+  encrypting files to prevent victim recovery without paying the ransom.
+  Any execution of these commands should be treated as a critical indicator
+  of compromise.
+author: "SIEM Detection Engine"
+status: stable
+date: "2024-01-01"
+
+tags:
+  - attack.impact
+  - attack.defense_evasion
+  - attack.t1490
+
+mitre:
+  tactic: "Impact"
+  technique: "Inhibit System Recovery"
+  technique_id: "T1490"
+  url: "https://attack.mitre.org/techniques/T1490/"
+
+severity: critical
+type: pattern
+
+detection:
+  event_id: 4688           # A new process was created
+  patterns:
+    CommandLine:
+      - /vssadmin.*delete.*shadows/i         # vssadmin delete shadows /all
+      - /wmic.*shadowcopy.*delete/i          # wmic shadowcopy delete
+      - /wbadmin.*delete.*catalog/i          # wbadmin delete catalog (backup deletion)
+      - /bcdedit.*recoveryenabled.*no/i      # Disable Windows recovery
+      - /bcdedit.*bootstatuspolicy/i         # Alter boot status policy
+      - /Get-WmiObject.*Win32_ShadowCopy.*Delete/i  # PowerShell shadow deletion
+
+false_positives:
+  - "Planned disk maintenance by storage administrators"
+  - "Automated cleanup scripts with approved change requests"
+  - "Backup software managing its own shadow copy lifecycle"
+
+references:
+  - "https://attack.mitre.org/techniques/T1490/"
+  - "https://thedfirreport.com/2021/12/13/diavol-ransomware/"
+  - "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_vssadmin_delete_shadows.yml"

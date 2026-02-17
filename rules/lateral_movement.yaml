@@ -1,0 +1,37 @@
+title: "Explicit Credential Use - Potential Lateral Movement"
+id: "lm-001"
+description: >
+  Detects logon events where a process explicitly supplies alternate
+  credentials (Event ID 4648). This pattern is common in pass-the-hash,
+  pass-the-ticket, and lateral movement scenarios where an attacker uses
+  harvested credentials to authenticate to remote systems without
+  interactively logging on.
+author: "SIEM Detection Engine"
+status: stable
+date: "2024-01-01"
+
+tags:
+  - attack.lateral_movement
+  - attack.credential_access
+  - attack.t1550.002
+
+mitre:
+  tactic: "Lateral Movement"
+  technique: "Use Alternate Authentication Material: Pass the Hash"
+  technique_id: "T1550.002"
+  url: "https://attack.mitre.org/techniques/T1550/002/"
+
+severity: medium
+type: pattern
+
+detection:
+  event_id: 4648           # A logon was attempted using explicit credentials
+
+false_positives:
+  - "Scheduled tasks running under specific service accounts"
+  - "Administrators using runas for legitimate elevated operations"
+  - "IT management tools (SCCM, Ansible) connecting to remote endpoints"
+
+references:
+  - "https://attack.mitre.org/techniques/T1550/002/"
+  - "https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4648"

@@ -1,0 +1,39 @@
+title: "Brute Force Login Attempt"
+id: "bf-001"
+description: >
+  Detects 5 or more failed logon attempts (Event ID 4625) from the same
+  source IP address within a 5-minute window, indicating a brute-force
+  or password-spraying attack against local or domain accounts.
+author: "SIEM Detection Engine"
+status: stable
+date: "2024-01-01"
+
+tags:
+  - attack.credential_access
+  - attack.t1110
+
+mitre:
+  tactic: "Credential Access"
+  technique: "Brute Force"
+  technique_id: "T1110"
+  url: "https://attack.mitre.org/techniques/T1110/"
+
+severity: high
+type: threshold
+
+detection:
+  event_id: 4625           # An account failed to log on
+  threshold:
+    count: 5               # 5 or more failures ...
+    timewindow: 300        # ... within 300 seconds (5 minutes)
+  groupby:
+    - IpAddress            # from the same source IP
+
+false_positives:
+  - "Users who have forgotten their passwords"
+  - "Automated scripts using stale credentials"
+  - "Misconfigured services retrying with wrong credentials"
+
+references:
+  - "https://attack.mitre.org/techniques/T1110/"
+  - "https://www.microsoft.com/en-us/security/blog/2022/03/22/dev-0537-criminal-actor-targeting-organizations-for-data-exfiltration-and-destruction/"
