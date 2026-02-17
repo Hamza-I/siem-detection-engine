@@ -29,6 +29,9 @@ Built as a portfolio demonstration of detection engineering principles applied i
 | `ps-002` | Suspicious PowerShell (Process Args) | 4688 | pattern | HIGH | T1059.001 |
 | `al-001` | Account Lockout | 4740 | pattern | MEDIUM | T1110 |
 | `lm-001` | Explicit Credential Use | 4648 | pattern | MEDIUM | T1550.002 |
+| `pe-001` | User Added to Privileged Group | 4732 | pattern | HIGH | T1098 |
+| `pe-002` | Suspicious Scheduled Task Creation | 4698 | pattern | MEDIUM | T1053.005 |
+| `de-001` | Shadow Copy Deletion via LOLBins | 4688 | pattern | CRITICAL | T1490 |
 
 ---
 
@@ -37,7 +40,7 @@ Built as a portfolio demonstration of detection engineering principles applied i
 ### Option 1 — Docker (zero dependencies)
 
 ```bash
-git clone https://github.com/yourusername/siem-detection-engine.git
+git clone https://github.com/Hamza-I/siem-detection-engine.git
 cd siem-detection-engine
 
 docker build -t siem-engine .
@@ -55,7 +58,7 @@ docker run --rm \
 ### Option 2 — Python 3.8+
 
 ```bash
-git clone https://github.com/yourusername/siem-detection-engine.git
+git clone https://github.com/Hamza-I/siem-detection-engine.git
 cd siem-detection-engine
 
 pip install -r requirements.txt
@@ -276,7 +279,10 @@ siem-detection-engine/
 │   ├── suspicious_powershell_scriptblock.yaml
 │   ├── suspicious_powershell_process.yaml
 │   ├── account_lockout.yaml
-│   └── lateral_movement.yaml
+│   ├── lateral_movement.yaml
+│   ├── privilege_escalation.yaml
+│   ├── suspicious_scheduled_task.yaml
+│   └── shadow_copy_deletion.yaml
 ├── sample_logs/
 │   ├── security_events.json    # Simulated Security channel (attack scenario)
 │   └── powershell_events.json  # Simulated PowerShell/Operational channel
@@ -293,13 +299,20 @@ siem-detection-engine/
 
 ```
 Credential Access
-  └── T1110   Brute Force                    (bf-001, al-001)
+  └── T1110      Brute Force                              (bf-001, al-001)
 
 Execution
-  └── T1059.001  PowerShell                  (ps-001, ps-002)
+  └── T1059.001  PowerShell                               (ps-001, ps-002)
 
 Lateral Movement
-  └── T1550.002  Pass the Hash               (lm-001)
+  └── T1550.002  Pass the Hash                            (lm-001)
+
+Privilege Escalation / Persistence
+  ├── T1098      Account Manipulation                     (pe-001)
+  └── T1053.005  Scheduled Task/Job: Scheduled Task       (pe-002)
+
+Impact
+  └── T1490      Inhibit System Recovery (shadow copies)  (de-001)
 ```
 
 ---
